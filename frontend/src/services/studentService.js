@@ -1,14 +1,18 @@
 import axios from "axios";
 
-const API_URL = "/api/students";
-const authApi = axios.create({ baseURL: "/api" });
+const API_URL = `${import.meta.env.VITE_API_URL}/api/students`;
+const authApi = axios.create({
+    baseURL: `${import.meta.env.VITE_API_URL}/api`
+});
 
 export const login = async (email, password) => {
     const response = await authApi.post("/auth/login", { email, password });
     return response.data;
 };
 
-const api = axios.create();
+const api = axios.create({
+    baseURL: import.meta.env.VITE_API_URL
+});
 api.interceptors.request.use((config) => {
     const token = localStorage.getItem("studentCrudToken");
     if (token) config.headers.Authorization = `Bearer ${token}`;
